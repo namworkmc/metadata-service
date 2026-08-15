@@ -15,6 +15,7 @@ import com.videolab.proto.v1.VideoMetadataServiceGrpc;
 import com.videolab.proto.v1.VideoStatus;
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
+import lombok.RequiredArgsConstructor;
 import org.springframework.grpc.server.service.GrpcService;
 
 import java.util.List;
@@ -22,13 +23,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 @GrpcService
+@RequiredArgsConstructor
 public class VideoMetadataGrpcService extends VideoMetadataServiceGrpc.VideoMetadataServiceImplBase {
 
     private final VideoRepository videoRepository;
-
-    public VideoMetadataGrpcService(VideoRepository videoRepository) {
-        this.videoRepository = videoRepository;
-    }
 
     @Override
     public void createVideo(CreateVideoRequest request, StreamObserver<CreateVideoResponse> responseObserver) {
