@@ -1,0 +1,28 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: metadata-service
+  grpc:
+    server:
+      port: 9090
+  datasource:
+    url: jdbc:postgresql://localhost:5432/metadata
+    username: videolab
+    password: videolab
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
